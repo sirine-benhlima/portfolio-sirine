@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="../images/logo.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../style.css">
+  </head>
+  <body>
+    <header class="sticky-top">
+      <nav class="navbar navbar-expand-lg bg-white border-bottom py-2" aria-label="Navigation principale">
+        <div class="container">
+          <a class="navbar-brand py-1" href="../index.html">
+            <img src="../images/logo.png" alt="Portfolio Sirine BENHLIMA" height="42">
+          </a>
+          <button class="navbar-toggler rounded-0 border-ink" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Ouvrir le menu">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1 mt-3 mt-lg-0">
+              <li class="nav-item"><a class="nav-link px-lg-3" href="../index.html">Accueil</a></li>
+              <li class="nav-item"><a class="nav-link px-lg-3" href="parcours.html">Parcours</a></li>
+              <li class="nav-item"><a class="nav-link px-lg-3 active" href="competences.html" aria-current="page">Compétences</a></li>
+              <li class="nav-item"><a class="nav-link px-lg-3" href="experiences.html">Expériences</a></li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle px-lg-3" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Découvrir</a>
+                <ul class="dropdown-menu dropdown-menu-end rounded-0">
+                  <li><a class="dropdown-item" href="manifestations.html">Manifestations et Formations</a></li>
+                  <li><a class="dropdown-item" href="matieres.html">TP et Projets</a></li>
+                  <li><a class="dropdown-item" href="passions.html">Passions et Qualités</a></li>
+                  <li><hr class="dropdown-divider"></li>
+                  <li><a class="dropdown-item" href="temoignage.html">Témoignage sur l'IIT</a></li>
+                </ul>
+              </li>
+              <li class="nav-item"><a class="nav-link px-lg-3" href="quizz.html">Quizz</a></li>
+              <li class="nav-item"><a class="nav-link px-lg-3" href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main id="contenu">
+      <section class="py-5 border-bottom bg-light">
+        <div class="container">
+          <nav aria-label="Fil d'Ariane" class="mb-3">
+            <ol class="breadcrumb small mb-0">
+              <li class="breadcrumb-item"><a class="text-decoration-none text-secondary" href="../index.html">Accueil</a></li>
+              <li class="breadcrumb-item active text-teal fw-semibold" aria-current="page">Compétences</li>
+            </ol>
+          </nav>
+          <p class="text-uppercase fw-bold small text-teal mb-2">Stack technique et outils </p>
+          <h1 class="font-serif display-4 fw-normal mb-3">
+            Compétences <em class="text-teal">et</em> technologies<span class="text-orange">.</span>
+          </h1>
+          <p class="text-secondary mb-0 col-lg-8">
+            Langages de programmation, frameworks web et mobile, bases de données, outils de développement.
+          </p>
+        </div>
+      </section>
+
+    
+      <section class="py-5 bg-white border-bottom" id="stack">
+        <div class="container">
+          <div class="row align-items-end g-3 mb-4">
+            <div class="col-lg-5">
+              <span class="d-block font-serif fs-2 text-teal mb-1">01</span>
+              <p class="text-uppercase fw-bold small text-secondary mb-1">Langages et Frameworks maîtrisés</p>
+              <h2 class="font-serif h2 fw-normal mb-0">Stack technologique<span class="text-orange">.</span></h2>
+            </div>
+            <div class="col-lg-7">
+              <ul class="nav nav-pills flex-wrap justify-content-lg-end gap-2" id="stackTab" role="tablist">
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link rounded-0 active" id="st-all" data-bs-toggle="pill" data-bs-target="#sp-all" type="button" role="tab" aria-controls="sp-all" aria-selected="true">Tout (20)</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link rounded-0" id="st-front" data-bs-toggle="pill" data-bs-target="#sp-front" type="button" role="tab" aria-controls="sp-front" aria-selected="false">Front-End</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link rounded-0" id="st-back" data-bs-toggle="pill" data-bs-target="#sp-back" type="button" role="tab" aria-controls="sp-back" aria-selected="false">Back-End</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link rounded-0" id="st-mobile" data-bs-toggle="pill" data-bs-target="#sp-mobile" type="button" role="tab" aria-controls="sp-mobile" aria-selected="false">Mobile</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link rounded-0" id="st-db" data-bs-toggle="pill" data-bs-target="#sp-db" type="button" role="tab" aria-controls="sp-db" aria-selected="false">SGBD &amp; Outils</button>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="tab-content" id="stackTabContent">
+            <div class="tab-pane fade show active" id="sp-all" role="tabpanel" aria-labelledby="st-all">
+              <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-5 g-3">
+                <div class="col">
+                  <article class="card tech-card h-100 rounded-0 border bg-white text-center p-3">
+                    <div class="tech-icon-wrap mx-auto mb-3 d-flex align-items-center justify-content-center">
+                      <img src="../images/tech/html5.svg" alt="Logo HTML5">
+                    </div>
+                    <h3 class="h6 fw-bold mb-1">HTML5</h3>
+                    <span class="tech-tag text-uppercase">Langage Web</span>
+                  </article>
+                </div>
+                <div class="col">
+                  <article class="card tech-card h-100 rounded-0 border bg-white text-center p-3">
+                    <div class="tech-icon-wrap mx-auto mb-3 d-flex align-items-center justify-content-center">
+                      <img src="../images/tech/css3.svg" alt="Logo CSS3">
+                    </div>
+                    <h3 class="h6 fw-bold mb-1">CSS3</h3>
+                    <span class="tech-tag text-uppercase">Style et UI</span>
+                  </article>
+                </div>
+                <div class="col">
+                  <article class="card tech-card h-100 rounded-0 border bg-white text-center p-3">
+                    <div class="tech-icon-wrap mx-auto mb-3 d-flex align-items-center justify-content-center">
+                      <img src="../images/tech/javascript.svg" alt="Logo JavaScript">
+                    </div>
+                    <h3 class="h6 fw-bold mb-1">JavaScript</h3>
+                    <span class="tech-tag text-uppercase">Langage Web</span>
+                  </article>
+                </div>
+                <div class="col">
+                  <article class="card tech-card h-100 rounded-0 border bg-white text-center p-3">
+                    <div class="tech-icon-wrap mx-auto mb-3 d-flex align-items-center justify-content-center">
+                      <img src="../images/tech/react.svg" alt="Logo React">
+                    </div>
+                    <h3 class="h6 fw-bold mb-1">React</h3>
+                    <span class="tech-tag text-uppercase">Front-End</span>
+                  </article>
+                </div>
+                <div class="col">
+                  <article class="card tech-card h-100 rounded-0 border bg-white text-center p-3">
+                    <div class="tech-icon-wrap mx-auto mb-3 d-flex align-items-center justify-content-center">
+                      <img src="../images/tech/nextjs.svg" alt="Logo Next.js">
+                    </div>
+                    <h3 class="h6 fw-bold mb-1">Next.js</h3>
+                    <span class="tech-tag text-uppercase">Framework React</span>
+                  </article>
+                </div>
+                <div class="col">
+                  <article class="card tech-card h-100 rounded-0 border bg-white text-center p-3">
+                    <div class="tech-icon-wrap mx-auto mb-3 d-flex align-items-center justify-content-center">
+                      <img src="../images/tech/angular.svg" alt="Logo Angular">
+                    </div>
+                    <h3 class="h6 fw-bold mb-1">Angular</h3>
+                    <span class="tech-tag text-uppercase">Framework Web</span>
+                  </article>
+                </div>
+                <div class="col">
+                  <article class="card tech-card h-100 rounded-0 border bg-white text-center p-3">
+                    <div class="tech-icon-wrap mx-auto mb-3 d-flex align-items-center justify-content-center">
+                      <img src="../images/tech/bootstrap.svg" alt="Logo Bootstrap 5.3">
+                    </div>
+                    <h3 class="h6 fw-bold mb-1">Bootstrap 5.3</h3>
+                    <span class="tech-tag text-uppercase">Framework CSS</span>
+                  </article>
+                </div>
+                <div class="col">
+                  <article class="card tech-card h-100 rounded-0 border bg-white text-center p-3">
+                    <div class="tech-icon-wrap mx-auto mb-3 d-flex align-items-center justify-content-center">
+                      <img src="../images/tech/springboot.svg" alt="Logo Spring Boot">
+                    </div>
+                    <h3 class="h6 fw-bold mb-1">Spring Boot</h3>
+                    <span class="tech-tag text-uppercase">Back-End Java</span>
+                  </article>
+                </div>
+                <div class="col">
+                  <article class="card tech-card h-100 rounded-0 border bg-white text-center p-3">
+                    <div class="tech-icon-wrap mx-auto mb-3 d-flex align-items-center justify-content-center">
+                      <img src="../images/tech/nodejs.svg" alt="Logo Node.js">
+                    </div>
+                    <h3 class="h6 fw-bold mb-1">Node.js</h3>
+                    <span class="tech-tag text-uppercase">Runtime Back-End</span>
+                  </article>
+                </div>
+                <div class="col">
+                  <article class="card tech-card h-100 rounded-0 border bg-white text-center p-3">
+                    <div class="tech-icon-wrap mx-auto mb-3 d-flex align-items-center justify-content-center">
+                      <img src="../images/tech/expressjs.svg" alt="Logo Express.js">
+                    </div>
+                    <h3 class="h6 fw-bold mb-1">Express.js</h3>
+                    <span class="tech-tag text-uppercase">Framework Node</span>
+                  </article>
+                </div>
+                <div class="col">
+                  <article class="card tech-card h-100 rounded-0 border bg-white text-center p-3">
+                    <div class="tech-icon-wrap mx-auto mb-3 d-flex align-items-center justify-content-center">
+                      <img src="../images/tech/flutter.svg" alt="Logo Flutter">
+                    </div>
+                    <h3 class="h6 fw-bold mb-1">Flutter</h3>
+                    <span class="tech-tag text-uppercase">Mobile Cross-Platform</span>
+                  </article>
+                </div>
+                <div class="col">
+                  <article class="card tech-card h-100 rounded-0 border bg-white text-center p-3">
+                    <div class="tech-icon-wrap mx-auto mb-3 d-flex align-items-center justify-content-center">
+                      <img src="../images/tech/react.svg" alt="Logo React Native">
+                    </div>
+                    <h3 class="h6 fw-bold mb-1">React Native</h3>
+                    <span class="tech-tag text-uppercase">Framework Mobile</span>
+                  </article>
+                </div>
+                <div class="col">
+                  <article class="card tech-card h-100 rounded-0 border bg-white text-center p-3">
+                    <div class="tech-icon-wrap mx-auto mb-3 d-flex align-items-center justify-content-center">
+                      <img src="../images/tech/expo.svg" alt="Logo Expo">
+                    </div>
+                    <h3 class="h6 fw-bold mb-1">Expo</h3>
+                    <span class="tech-tag text-uppercase">Écosystème Mobile</span>
+                  </article>
+                </div>
+                <div class="col">
+                  <article class="card tech-card h-100 rounded-0 border bg-white text-center p-3">
+                    <div class="tech-icon-wrap mx-auto mb-3 d-flex align-items-center justify-content-center">
+                      <img src="../images/tech/mysql.svg" alt="Logo MySQL">
+                    </div>
+                    <h3 class="h6 fw-bold mb-1">MySQL</h3>
+                    <span class="tech-tag text-uppercase">Base de données</span>
+                  </article>
+                </div>
+                <div class="col">
+                  <article class="card tech-card h-100 rounded-0 border bg-white text-center p-3">
+                    <div class="tech-icon-wrap mx-auto mb-3 d-flex align-items-center justify-content-center">
+                      <img src="../images/tech/postgresql.svg" alt="Logo PostgreSQL">
+                    </div>
+                    <h3 class="h6 fw-bold mb-1">PostgreSQL</h3>
+                    <span class="tech-tag text-uppercase">Base de données</span>
+                  </article>
+                </div>
+                <div class="col">
+                  <article class="card tech-card h-100 rounded-0 border bg-white text-center p-3">
+                    <div class="tech-icon-wrap mx-auto mb-3 d-flex align-items-center justify-content-center">
+                      <img src="../images/tech/github.svg" alt="Logo GitHub">
+                    </div>
+                    <h3 class="h6 fw-bold mb-1">GitHub</h3>
+                    <span class="tech-tag text-uppercase">Versioning et CI</span>
+                  </article>
+                </div>
+                <div class="col">
+                  <article class="card tech-card h-100 rounded-0 border bg-white text-center p-3">
+                    <div class="tech-icon-wrap mx-auto mb-3 d-flex align-items-center justify-content-center">
+                      <img src="../images/tech/postman.svg" alt="Logo Postman">
+                    </div>
+                    <h3 class="h6 fw-bold mb-1">Postman</h3>
+                    <span class="tech-tag text-uppercase">Tests API REST</span>
+                  </article>
+                </div>
+                <div class="col">
+                  <article class="card tech-card h-100 rounded-0 border bg-white text-center p-3">
+                    <div class="tech-icon-wrap mx-auto mb-3 d-flex align-items-center justify-content-center">
+                      <img src="../images/tech/java.svg" alt="Logo Java">
+                    </div>
+                    <h3 class="h6 fw-bold mb-1">Java</h3>
+                    <span class="tech-tag text-uppercase">Langage POO</span>
+                  </article>
+                </div>
+                <div class="col">
+                  <article class="card tech-card h-100 rounded-0 border bg-white text-center p-3">
+                    <div class="tech-icon-wrap mx-auto mb-3 d-flex align-items-center justify-content-center">
+                      <img src="../images/tech/python.svg" alt="Logo Python">
+                    </div>
+                    <h3 class="h6 fw-bold mb-1">Python</h3>
+                    <span class="tech-tag text-uppercase">IA et Machine Learning</span>
+                  </article>
+                </div>
+                <div class="col">
+                  <article class="card tech-card h-100 rounded-0 border bg-white text-center p-3">
+                    <div class="tech-icon-wrap mx-auto mb-3 d-flex align-items-center justify-content-center">
+                      <img src="../images/tech/docker.svg" alt="Logo Docker">
+                    </div>
+                    <h3 class="h6 fw-bold mb-1">Docker</h3>
+                    <span class="tech-tag text-uppercase">Conteneurisation</span>
+                  </article>
+                </div>
+              </div>
+            </div>
+
+            
+            <div class="tab-pane fade" id="sp-front" role="tabpanel" aria-labelledby="st-front">
+              <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 g-3">
+                <div class="col"><article class="card tech-card h-100 rounded-0 border bg-white text-center p-3"><div class="tech-icon-wrap mx-auto mb-3 d-flex align-items-center justify-content-center"><img src="../images/tech/html5.svg" alt="Logo HTML5"></div><h3 class="h6 fw-bold mb-1">HTML5</h3><span class="tech-tag text-uppercase">Structuration</span></article></div>
+                <div class="col"><article class="card tech-card h-100 rounded-0 border bg-white text-center p-3"><div class="tech-icon-wrap mx-auto mb-3 d-flex align-items-center justify-content-center"><img src="../images/tech/css3.svg" alt="Logo CSS3"></div><h3 class="h6 fw-bold mb-1">CSS3</h3><span class="tech-tag text-uppercase">Mise en page et Design</span></article></div>
+                <div class="col"><article class="card tech-card h-100 rounded-0 border bg-white text-center p-3"><div class="tech-icon-wrap mx-auto mb-3 d-flex align-items-center justify-content-center"><img src="../images/tech/javascript.svg" alt="Logo JavaScript"></div><h3 class="h6 fw-bold mb-1">JavaScript</h3><span class="tech-tag text-uppercase">DOM et BOM</span></article></div>
+                <div class="col"><article class="card tech-card h-100 rounded-0 border bg-white text-center p-3"><div class="tech-icon-wrap mx-auto mb-3 d-flex align-items-center justify-content-center"><img src="../images/tech/react.svg" alt="Logo React"></div><h3 class="h6 fw-bold mb-1">React</h3><span class="tech-tag text-uppercase">Composants UI</span></article></div>
+                <div class="col"><article class="card tech-card h-100 rounded-0 border bg-white text-center p-3"><div class="tech-icon-wrap mx-auto mb-3 d-flex align-items-center justify-content-center"><img src="../images/tech/nextjs.svg" alt="Logo Next.js"></div><h3 class="h6 fw-bold mb-1">Next.js</h3><span class="tech-tag text-uppercase">SSR et Full-Stack</span></article></div>
+                <div class="col"><article class="card tech-card h-100 rounded-0 border bg-white text-center p-3"><div class="tech-icon-wrap mx-auto mb-3 d-flex align-items-center justify-content-center"><img src="../images/tech/angular.svg" alt="Logo Angular"></div><h3 class="h6 fw-bold mb-1">Angular</h3><span class="tech-tag text-uppercase">SPA Entreprise</span></article></div>
+                <div class="col"><article class="card tech-card h-100 rounded-0 border bg-white text-center p-3"><div class="tech-icon-wrap mx-auto mb-3 d-flex align-items-center justify-content-center"><img src="../images/tech/bootstrap.svg" alt="Logo Bootstrap 5.3"></div><h3 class="h6 fw-bold mb-1">Bootstrap 5.3</h3><span class="tech-tag text-uppercase">Responsive Grid</span></article></div>
+              </div>
+            </div>
+
+            
+            <div class="tab-pane fade" id="sp-back" role="tabpanel" aria-labelledby="st-back">
+              <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 g-3">
+                <div class="col"><article class="card tech-card h-100 rounded-0 border bg-white text-center p-3"><div class="tech-icon-wrap mx-auto mb-3 d-flex align-items-center justify-content-center"><img src="../images/tech/springboot.svg" alt="Logo Spring Boot"></div><h3 class="h6 fw-bold mb-1">Spring Boot</h3><span class="tech-tag text-uppercase">Microservices et JWT</span></article></div>
+                <div class="col"><article class="card tech-card h-100 rounded-0 border bg-white text-center p-3"><div class="tech-icon-wrap mx-auto mb-3 d-flex align-items-center justify-content-center"><img src="../images/tech/nodejs.svg" alt="Logo Node.js"></div><h3 class="h6 fw-bold mb-1">Node.js</h3><span class="tech-tag text-uppercase">Serveur JavaScript</span></article></div>
+                <div class="col"><article class="card tech-card h-100 rounded-0 border bg-white text-center p-3"><div class="tech-icon-wrap mx-auto mb-3 d-flex align-items-center justify-content-center"><img src="../images/tech/expressjs.svg" alt="Logo Express.js"></div><h3 class="h6 fw-bold mb-1">Express.js</h3><span class="tech-tag text-uppercase">API REST</span></article></div>
+                <div class="col"><article class="card tech-card h-100 rounded-0 border bg-white text-center p-3"><div class="tech-icon-wrap mx-auto mb-3 d-flex align-items-center justify-content-center"><img src="../images/tech/java.svg" alt="Logo Java"></div><h3 class="h6 fw-bold mb-1">Java</h3><span class="tech-tag text-uppercase">POO et Back-End</span></article></div>
+                <div class="col"><article class="card tech-card h-100 rounded-0 border bg-white text-center p-3"><div class="tech-icon-wrap mx-auto mb-3 d-flex align-items-center justify-content-center"><img src="../images/tech/python.svg" alt="Logo Python"></div><h3 class="h6 fw-bold mb-1">Python</h3><span class="tech-tag text-uppercase">FastAPI et ML</span></article></div>
+              </div>
+            </div>
+
+            
+            <div class="tab-pane fade" id="sp-mobile" role="tabpanel" aria-labelledby="st-mobile">
+              <div class="row row-cols-1 row-cols-sm-3 g-3">
+                <div class="col">
+                  <article class="card tech-card h-100 rounded-0 border bg-white text-center p-4">
+                    <div class="tech-icon-wrap mx-auto mb-3 d-flex align-items-center justify-content-center"><img src="../images/tech/flutter.svg" alt="Logo Flutter"></div>
+                    <h3 class="h5 fw-bold mb-1">Flutter</h3>
+                    <span class="tech-tag text-uppercase d-block mb-2">Android et iOS</span>
+                    <p class="small text-secondary mb-0">Développement d'applications mobiles rapides couplées à Firebase.</p>
+                  </article>
+                </div>
+                <div class="col">
+                  <article class="card tech-card h-100 rounded-0 border bg-white text-center p-4">
+                    <div class="tech-icon-wrap mx-auto mb-3 d-flex align-items-center justify-content-center"><img src="../images/tech/react.svg" alt="Logo React Native"></div>
+                    <h3 class="h5 fw-bold mb-1">React Native</h3>
+                    <span class="tech-tag text-uppercase d-block mb-2">Mobile JavaScript</span>
+                    <p class="small text-secondary mb-0">Applications mobiles natives multi-plateformes (ex. MedCity Connect).</p>
+                  </article>
+                </div>
+                <div class="col">
+                  <article class="card tech-card h-100 rounded-0 border bg-white text-center p-4">
+                    <div class="tech-icon-wrap mx-auto mb-3 d-flex align-items-center justify-content-center"><img src="../images/tech/expo.svg" alt="Logo Expo"></div>
+                    <h3 class="h5 fw-bold mb-1">Expo</h3>
+                    <span class="tech-tag text-uppercase d-block mb-2">Workflow React Native</span>
+                    <p class="small text-secondary mb-0">Build, tests rapides, notifications et déploiement mobile simplifié.</p>
+                  </article>
+                </div>
+              </div>
+            </div>
+
+            
+            <div class="tab-pane fade" id="sp-db" role="tabpanel" aria-labelledby="st-db">
+              <div class="row row-cols-2 row-cols-sm-3 row-cols-md-5 g-3">
+                <div class="col"><article class="card tech-card h-100 rounded-0 border bg-white text-center p-3"><div class="tech-icon-wrap mx-auto mb-3 d-flex align-items-center justify-content-center"><img src="../images/tech/mysql.svg" alt="Logo MySQL"></div><h3 class="h6 fw-bold mb-1">MySQL</h3><span class="tech-tag text-uppercase">SGBD Relationnel</span></article></div>
+                <div class="col"><article class="card tech-card h-100 rounded-0 border bg-white text-center p-3"><div class="tech-icon-wrap mx-auto mb-3 d-flex align-items-center justify-content-center"><img src="../images/tech/postgresql.svg" alt="Logo PostgreSQL"></div><h3 class="h6 fw-bold mb-1">PostgreSQL</h3><span class="tech-tag text-uppercase">SGBD Avancé</span></article></div>
+                <div class="col"><article class="card tech-card h-100 rounded-0 border bg-white text-center p-3"><div class="tech-icon-wrap mx-auto mb-3 d-flex align-items-center justify-content-center"><img src="../images/tech/github.svg" alt="Logo GitHub"></div><h3 class="h6 fw-bold mb-1">GitHub</h3><span class="tech-tag text-uppercase">Git &amp; Pages</span></article></div>
+                <div class="col"><article class="card tech-card h-100 rounded-0 border bg-white text-center p-3"><div class="tech-icon-wrap mx-auto mb-3 d-flex align-items-center justify-content-center"><img src="../images/tech/postman.svg" alt="Logo Postman"></div><h3 class="h6 fw-bold mb-1">Postman</h3><span class="tech-tag text-uppercase">Tests API</span></article></div>
+                <div class="col"><article class="card tech-card h-100 rounded-0 border bg-white text-center p-3"><div class="tech-icon-wrap mx-auto mb-3 d-flex align-items-center justify-content-center"><img src="../images/tech/docker.svg" alt="Logo Docker"></div><h3 class="h6 fw-bold mb-1">Docker</h3><span class="tech-tag text-uppercase">Cloud &amp; Conteneurs</span></article></div>
+              </div>
+            </div>
+          </div>
+          <a class="link-accent small" href="matieres.html">
+          Voir les projets réalisés ↗
+        </a>
+        </div>
+      </section>
+
+      
+
+<section class="py-5 bg-light border-bottom">
+  <div class="container">
+    <div class="row g-4 align-items-start">
+
+      <aside class="col-lg-4">
+        <span class="d-block font-serif fs-2 text-teal mb-1">02</span>
+
+        <p class="text-uppercase fw-bold small text-secondary mb-1">
+          Communication et Certifications
+        </p>
+
+        <h2 class="font-serif h2 fw-normal mb-3">
+          Langues et Certifications<span class="text-orange">.</span>
+        </h2>
+
+        <p class="small text-secondary mb-3">
+          Maîtrise linguistique.
+        </p>
+      </aside>
+
+      <div class="col-lg-8">
+        <div class="table-responsive">
+
+          <table class="table table-bordered table-hover align-middle bg-white mb-0">
+
+            <thead class="table-dark">
+              <tr>
+                <th scope="col">Langue</th>
+                <th scope="col">Niveau</th>
+                <th scope="col">Détails</th>
+                <th scope="col" style="min-width:150px;">Maîtrise</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <th scope="row" class="font-serif fs-5 text-teal">Arabe</th>
+                <td>
+                  <span class="badge rounded-0 bg-ink text-white">Maternelle</span>
+                </td>
+                <td class="small text-secondary">
+                  Langue maternelle (expression orale et écrite courante).
+                </td>
+                <td>
+                  <div class="progress rounded-0" style="height:8px;"
+                    role="progressbar" aria-label="Maîtrise Arabe"
+                    aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-bar bg-ink" style="width:100%;"></div>
+                  </div>
+                </td>
+              </tr>
+
+              <tr>
+                <th scope="row" class="font-serif fs-5 text-teal">Français</th>
+                <td>
+                  <span class="badge rounded-0 bg-teal text-white">B2 — Certifié TCF</span>
+                </td>
+                <td class="small text-secondary">
+                  Attestation officielle TCF (France Éducation International /
+                  Institut Français de Tunisie, Sfax, déc. 2025) —
+                  Score global <strong>401/699</strong>.
+                </td>
+                <td>
+                  <div class="progress rounded-0" style="height:8px;"
+                    role="progressbar" aria-label="Maîtrise Français B2"
+                    aria-valuenow="85" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-bar bg-teal" style="width:85%;"></div>
+                  </div>
+                </td>
+              </tr>
+
+              <tr>
+                <th scope="row" class="font-serif fs-5 text-teal">Anglais</th>
+                <td>
+                  <span class="badge rounded-0 bg-orange text-ink">B1</span>
+                </td>
+                <td class="small text-secondary">
+                  Niveau intermédiaire — documentation technique,
+                  rédaction et échanges professionnels.
+                </td>
+                <td>
+                  <div class="progress rounded-0" style="height:8px;"
+                    role="progressbar" aria-label="Maîtrise Anglais B1"
+                    aria-valuenow="68" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-bar bg-orange" style="width:68%;"></div>
+                  </div>
+                </td>
+              </tr>
+
+              <tr>
+                <th scope="row" class="font-serif fs-5 text-teal">Espagnol</th>
+                <td>
+                  <span class="badge rounded-0 bg-secondary text-white">Notions de base</span>
+                </td>
+                <td class="small text-secondary">
+                  Connaissances élémentaires et compréhension simple.
+                </td>
+                <td>
+                  <div class="progress rounded-0" style="height:8px;"
+                    role="progressbar" aria-label="Maîtrise Espagnol"
+                    aria-valuenow="35" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-bar bg-secondary" style="width:35%;"></div>
+                  </div>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+    </main>
+
+   
+    <footer class="bg-ink text-white py-4">
+      <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3 small text-uppercase fw-semibold">
+        <span>© 2026 Sirine BENHLIMA</span>
+        <span>Santé × Technologie</span>
+        <a class="text-orange text-decoration-none" href="#contenu">Haut de page ↑</a>
+      </div>
+    </footer>
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+    
+  </body>
+</html>

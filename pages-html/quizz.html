@@ -1,0 +1,558 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quizz Interactif — Sirine BENHLIMA</title>
+    <link rel="icon" href="../images/logo.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+
+<header class="sticky-top bg-white border-bottom shadow-sm">
+    <nav class="navbar navbar-expand-lg navbar-light py-2" id="mainNavbar" aria-label="Navigation principale">
+        <div class="container">
+            <a class="navbar-brand py-1" href="../index.html">
+                <img src="../images/logo.png" alt="Portfolio Sirine BENHLIMA" height="42">
+            </a>
+
+            <button class="navbar-toggler rounded-0 border-ink" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Ouvrir le menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1 mt-3 mt-lg-0">
+                    <li class="nav-item"><a class="nav-link px-lg-3" href="../index.html">Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link px-lg-3" href="parcours.html">Parcours</a></li>
+                    <li class="nav-item"><a class="nav-link px-lg-3" href="competences.html">Compétences</a></li>
+                    <li class="nav-item"><a class="nav-link px-lg-3" href="experiences.html">Expériences</a></li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle px-lg-3" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Découvrir</a>
+                        <ul class="dropdown-menu dropdown-menu-end rounded-0">
+                            <li><a class="dropdown-item" href="manifestations.html">Manifestations et Formations</a></li>
+                            <li><a class="dropdown-item" href="matieres.html">TP / Projets</a></li>
+                            <li><a class="dropdown-item" href="passions.html">Passions et Qualités</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="temoignage.html">Témoignage sur l'IIT</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item"><a class="nav-link px-lg-3 active" href="quizz.html" aria-current="page">Quizz</a></li>
+                    <li class="nav-item"><a class="nav-link px-lg-3" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main id="contenu" class="flex-grow-1">
+
+    <section class="pt-4 pt-md-5 pb-3">
+        <div class="container">
+            <nav aria-label="Fil d'Ariane" class="mb-3">
+                <ol class="breadcrumb small mb-0">
+                    <li class="breadcrumb-item"><a class="text-decoration-none text-body-secondary" href="../index.html">Accueil</a></li>
+                    <li class="breadcrumb-item active text-teal fw-semibold" aria-current="page">Quizz interactif</li>
+                </ol>
+            </nav>
+
+            <p class="text-uppercase fw-bold small text-teal mb-2">Test de connaissances</p>
+
+            <h1 class="font-serif display-5 fw-normal mb-3">
+                Quizz Web <span class="text-orange">.</span>
+            </h1>
+
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+                <p class="text-body-secondary col-lg-7 mb-0">
+                    Répondez aux <strong>12 questions</strong> ci-dessous puis cliquez sur <strong>Valider le quizz</strong> pour obtenir votre note et les réponses correctes.
+                </p>
+
+                <span id="quizAnsweredCount" class="badge rounded-0 bg-ink text-white px-3 py-2 fw-semibold">0 / 12 réponses sélectionnées</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-4 pb-5">
+        <div class="container">
+
+            <div id="quizAlert" class="alert rounded-0 d-none mb-4" role="alert"></div>
+
+            <section id="quizResultBox" class="card rounded-0 border-2 border-teal bg-light mb-5 d-none">
+                <div class="card-body p-4 p-md-5">
+
+                    <div class="row align-items-center g-4 pb-4 border-bottom">
+                        <div class="col-md-8">
+                            <span class="badge rounded-0 bg-orange text-ink text-uppercase fw-bold mb-2">Résultat du quizz</span>
+
+                            <h2 class="font-serif fs-2 fw-normal mb-2">
+                                Votre note : <span id="quizScoreText" class="text-teal">0 / 12</span> (<span id="quizPercentText">0%</span>)
+                            </h2>
+
+                            <p id="quizAppreciation" class="text-body-secondary mb-0"></p>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="progress rounded-0 bg-white border" style="height: 14px;">
+                                <div id="quizProgressBar" class="progress-bar bg-teal" role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 class="font-serif fs-3 fw-normal mt-4 mb-3">Liste des réponses correctes<span class="text-orange">.</span></h3>
+
+                    <ol id="quizCorrectionList" class="list-group list-group-flush"></ol>
+                </div>
+            </section>
+
+            <form id="quizForm">
+                <div class="row g-4">
+
+                    <div class="col-lg-6">
+                        <article class="h-100">
+                            <fieldset class="card h-100 rounded-0 border quiz-question p-4" id="card-q1">
+                                <legend class="font-serif fs-5 fw-normal mb-3">
+                                    <span class="text-teal me-2">01.</span>Quel est le rôle du langage HTML ?
+                                </legend>
+
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="q1" id="q1a" value="a" required>
+                                    <label class="form-check-label" for="q1a">Créer la structure d'une page web</label>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="q1" id="q1b" value="b">
+                                    <label class="form-check-label" for="q1b">Ajouter des animations uniquement</label>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="q1" id="q1c" value="c">
+                                    <label class="form-check-label" for="q1c">Gérer une base de données</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="q1" id="q1d" value="d">
+                                    <label class="form-check-label" for="q1d">Créer un système d'exploitation</label>
+                                </div>
+                            </fieldset>
+                        </article>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <article class="h-100">
+                            <fieldset class="card h-100 rounded-0 border quiz-question p-4" id="card-q2">
+                                <legend class="font-serif fs-5 fw-normal mb-3">
+                                    <span class="text-teal me-2">02.</span>Quelle balise permet de créer un titre principal en HTML ?
+                                </legend>
+
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="q2" id="q2a" value="a" required>
+                                    <label class="form-check-label" for="q2a">&lt;p&gt;</label>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="q2" id="q2b" value="b">
+                                    <label class="form-check-label" for="q2b">&lt;h1&gt;</label>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="q2" id="q2c" value="c">
+                                    <label class="form-check-label" for="q2c">&lt;title&gt;</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="q2" id="q2d" value="d">
+                                    <label class="form-check-label" for="q2d">&lt;div&gt;</label>
+                                </div>
+                            </fieldset>
+                        </article>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <article class="h-100">
+                            <fieldset class="card h-100 rounded-0 border quiz-question p-4" id="card-q3">
+                                <legend class="font-serif fs-5 fw-normal mb-3">
+                                    <span class="text-teal me-2">03.</span>Quelle balise permet d'insérer une image dans une page HTML ?
+                                </legend>
+
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="q3" id="q3a" value="a" required>
+                                    <label class="form-check-label" for="q3a">&lt;image&gt;</label>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="q3" id="q3b" value="b">
+                                    <label class="form-check-label" for="q3b">&lt;picture&gt;</label>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="q3" id="q3c" value="c">
+                                    <label class="form-check-label" for="q3c">&lt;img&gt;</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="q3" id="q3d" value="d">
+                                    <label class="form-check-label" for="q3d">&lt;src&gt;</label>
+                                </div>
+                            </fieldset>
+                        </article>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <article class="h-100">
+                            <fieldset class="card h-100 rounded-0 border quiz-question p-4" id="card-q4">
+                                <legend class="font-serif fs-5 fw-normal mb-3">
+                                    <span class="text-teal me-2">04.</span>Quel attribut permet de définir le lien d'une balise &lt;a&gt; ?
+                                </legend>
+
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="q4" id="q4a" value="a" required>
+                                    <label class="form-check-label" for="q4a">src</label>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="q4" id="q4b" value="b">
+                                    <label class="form-check-label" for="q4b">href</label>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="q4" id="q4c" value="c">
+                                    <label class="form-check-label" for="q4c">alt</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="q4" id="q4d" value="d">
+                                    <label class="form-check-label" for="q4d">class</label>
+                                </div>
+                            </fieldset>
+                        </article>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <article class="h-100">
+                            <fieldset class="card h-100 rounded-0 border quiz-question p-4" id="card-q5">
+                                <legend class="font-serif fs-5 fw-normal mb-3">
+                                    <span class="text-teal me-2">05.</span>Quelle balise permet de créer un paragraphe ?
+                                </legend>
+
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="q5" id="q5a" value="a" required>
+                                    <label class="form-check-label" for="q5a">&lt;h1&gt;</label>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="q5" id="q5b" value="b">
+                                    <label class="form-check-label" for="q5b">&lt;span&gt;</label>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="q5" id="q5c" value="c">
+                                    <label class="form-check-label" for="q5c">&lt;p&gt;</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="q5" id="q5d" value="d">
+                                    <label class="form-check-label" for="q5d">&lt;br&gt;</label>
+                                </div>
+                            </fieldset>
+                        </article>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <article class="h-100">
+                            <fieldset class="card h-100 rounded-0 border quiz-question p-4" id="card-q6">
+                                <legend class="font-serif fs-5 fw-normal mb-3">
+                                    <span class="text-teal me-2">06.</span>Quel est le rôle du CSS ?
+                                </legend>
+
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="q6" id="q6a" value="a" required>
+                                    <label class="form-check-label" for="q6a>Créer la structure HTML</label>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="q6" id="q6b" value="b">
+                                    <label class="form-check-label" for="q6b">Mettre en forme une page web</label>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="q6" id="q6c" value="c">
+                                    <label class="form-check-label" for="q6c">Créer des bases de données</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="q6" id="q6d" value="d">
+                                    <label class="form-check-label" for="q6d">Programmer un serveur</label>
+                                </div>
+                            </fieldset>
+                        </article>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <article class="h-100">
+                            <fieldset class="card h-100 rounded-0 border quiz-question p-4" id="card-q7">
+                                <legend class="font-serif fs-5 fw-normal mb-3">
+                                    <span class="text-teal me-2">07.</span>Quelle propriété CSS permet de changer la couleur du texte ?
+                                </legend>
+
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="q7" id="q7a" value="a" required>
+                                    <label class="form-check-label" for="q7a">background-color</label>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="q7" id="q7b" value="b">
+                                    <label class="form-check-label" for="q7b">font-size</label>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="q7" id="q7c" value="c">
+                                    <label class="form-check-label" for="q7c">color</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="q7" id="q7d" value="d">
+                                    <label class="form-check-label" for="q7d">text-align</label>
+                                </div>
+                            </fieldset>
+                        </article>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <article class="h-100">
+                            <fieldset class="card h-100 rounded-0 border quiz-question p-4" id="card-q8">
+                                <legend class="font-serif fs-5 fw-normal mb-3">
+                                    <span class="text-teal me-2">08.</span>Quelle propriété CSS permet de modifier la taille du texte ?
+                                </legend>
+
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="q8" id="q8a" value="a" required>
+                                    <label class="form-check-label" for="q8a">font-size</label>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="q8" id="q8b" value="b">
+                                    <label class="form-check-label" for="q8b">font-color</label>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="q8" id="q8c" value="c">
+                                    <label class="form-check-label" for="q8c">text-style</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="q8" id="q8d" value="d">
+                                    <label class="form-check-label" for="q8d">size-text</label>
+                                </div>
+                            </fieldset>
+                        </article>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <article class="h-100">
+                            <fieldset class="card h-100 rounded-0 border quiz-question p-4" id="card-q9">
+                                <legend class="font-serif fs-5 fw-normal mb-3">
+                                    <span class="text-teal me-2">09.</span>Quel sélecteur CSS permet de cibler un élément avec l'identifiant "menu" ?
+                                </legend>
+
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="q9" id="q9a" value="a" required>
+                                    <label class="form-check-label" for="q9a">.menu</label>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="q9" id="q9b" value="b">
+                                    <label class="form-check-label" for="q9b">#menu</label>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="q9" id="q9c" value="c">
+                                    <label class="form-check-label" for="q9c">menu()</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="q9" id="q9d" value="d">
+                                    <label class="form-check-label" for="q9d">*menu</label>
+                                </div>
+                            </fieldset>
+                        </article>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <article class="h-100">
+                            <fieldset class="card h-100 rounded-0 border quiz-question p-4" id="card-q10">
+                                <legend class="font-serif fs-5 fw-normal mb-3">
+                                    <span class="text-teal me-2">10.</span>Quelle propriété CSS permet de centrer le texte ?
+                                </legend>
+
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="q10" id="q10a" value="a" required>
+                                    <label class="form-check-label" for="q10a">text-align: center;</label>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="q10" id="q10b" value="b">
+                                    <label class="form-check-label" for="q10b">font-align: center;</label>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="q10" id="q10c" value="c">
+                                    <label class="form-check-label" for="q10c">center-text: true;</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="q10" id="q10d" value="d">
+                                    <label class="form-check-label" for="q10d">position: center;</label>
+                                </div>
+                            </fieldset>
+                        </article>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <article class="h-100">
+                            <fieldset class="card h-100 rounded-0 border quiz-question p-4" id="card-q11">
+                                <legend class="font-serif fs-5 fw-normal mb-3">
+                                    <span class="text-teal me-2">11.</span>Quelle propriété CSS permet de définir l'espace extérieur d'un élément ?
+                                </legend>
+
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="q11" id="q11a" value="a" required>
+                                    <label class="form-check-label" for="q11a">padding</label>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="q11" id="q11b" value="b">
+                                    <label class="form-check-label" for="q11b">margin</label>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="q11" id="q11c" value="c">
+                                    <label class="form-check-label" for="q11c">border</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="q11" id="q11d" value="d">
+                                    <label class="form-check-label" for="q11d">width</label>
+                                </div>
+                            </fieldset>
+                        </article>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <article class="h-100">
+                            <fieldset class="card h-100 rounded-0 border quiz-question p-4" id="card-q12">
+                                <legend class="font-serif fs-5 fw-normal mb-3">
+                                    <span class="text-teal me-2">12.</span>Quelle balise HTML permet de créer une liste non ordonnée ?
+                                </legend>
+
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="q12" id="q12a" value="a" required>
+                                    <label class="form-check-label" for="q12a">&lt;ol&gt;</label>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="q12" id="q12b" value="b">
+                                    <label class="form-check-label" for="q12b">&lt;ul&gt;</label>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="q12" id="q12c" value="c">
+                                    <label class="form-check-label" for="q12c">&lt;li&gt;</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="q12" id="q12d" value="d">
+                                    <label class="form-check-label" for="q12d">&lt;list&gt;</label>
+                                </div>
+                            </fieldset>
+                        </article>
+                    </div>
+
+                </div>
+
+                <div class="d-flex flex-wrap gap-3 mt-4 pt-2">
+                    <button type="submit" class="btn btn-ink btn-lg rounded-0 px-4 fw-semibold">
+                        Valider le quizz ↗
+                    </button>
+
+                    <button type="reset" id="quizResetBtn" class="btn btn-outline-dark btn-lg rounded-0 px-4 fw-semibold">
+                        Recommencer le quizz
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+</main>
+
+<footer class="bg-ink text-white py-4 mt-auto">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3 small">
+        <span>© 2026 Sirine BENHLIMA</span>
+        <span>Santé × Technologie</span>
+        <a class="text-orange text-decoration-none fw-semibold" href="#contenu">Haut de page ↑</a>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+
+<script>
+function validerQuiz() {
+    var bonnesReponses = ["a", "b", "c", "b", "c", "b", "c", "a", "b", "a", "b", "b"];
+    var corrections = [
+    "Créer la structure d'une page web",
+    "&lt;h1&gt;",
+    "&lt;img&gt;",
+    "href",
+    "&lt;p&gt;",
+    "Mettre en forme une page web",
+    "color",
+    "font-size",
+    "#menu",
+    "text-align: center;",
+    "margin",
+    "&lt;ul&gt;"
+];
+
+    var score = 0;
+    var liste = "";
+
+    for (var i = 1; i <= 12; i++) {
+        var reponse = document.querySelector('input[name="q' + i + '"]:checked');
+
+        if (reponse.value == bonnesReponses[i - 1]) {
+            score++;
+        }
+
+        liste += "<li class='list-group-item'>" + i + ". " + corrections[i - 1] + "</li>";
+    }
+
+    var pourcentage = (score / 12) * 100;
+
+    document.getElementById("quizScoreText").innerHTML = score + " / 12";
+    document.getElementById("quizPercentText").innerHTML = pourcentage + "%";
+    document.getElementById("quizProgressBar").style.width = pourcentage + "%";
+    document.getElementById("quizProgressBar").setAttribute("aria-valuenow", pourcentage);
+    document.getElementById("quizCorrectionList").innerHTML = liste;
+
+    if (score >= 10) {
+        document.getElementById("quizAppreciation").innerHTML = "Excellent travail ! Vous maîtrisez très bien HTML et CSS.";
+    } else if (score >= 7) {
+        document.getElementById("quizAppreciation").innerHTML = "Très bien ! Vous avez de bonnes connaissances.";
+    } else if (score >= 5) {
+        document.getElementById("quizAppreciation").innerHTML = "Bon effort ! Continuez à vous entraîner.";
+    } else {
+        document.getElementById("quizAppreciation").innerHTML = "Il faut encore réviser HTML et CSS. Ne vous découragez pas !";
+    }
+
+    document.getElementById("quizResultBox").classList.remove("d-none");
+    document.getElementById("quizResultBox").scrollIntoView();
+}
+
+document.getElementById("quizForm").onsubmit = function(event) {
+    event.preventDefault();
+
+    var complet = true;
+
+    for (var i = 1; i <= 12; i++) {
+        var reponse = document.querySelector('input[name="q' + i + '"]:checked');
+
+        if (reponse == null) {
+            complet = false;
+        }
+    }
+
+    if (complet == true) {
+        validerQuiz();
+    }
+};
+
+document.getElementById("quizForm").onchange = function() {
+    var nombre = 0;
+
+    for (var i = 1; i <= 12; i++) {
+        var reponse = document.querySelector('input[name="q' + i + '"]:checked');
+
+        if (reponse != null) {
+            nombre++;
+        }
+    }
+
+    document.getElementById("quizAnsweredCount").innerHTML = nombre + " / 12 réponses sélectionnées";
+};
+
+document.getElementById("quizForm").onreset = function() {
+    document.getElementById("quizResultBox").classList.add("d-none");
+    document.getElementById("quizAlert").classList.add("d-none");
+    document.getElementById("quizAnsweredCount").innerHTML = "0 / 12 réponses sélectionnées";
+};
+</script>
+
+</body>
+</html>
